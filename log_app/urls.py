@@ -17,5 +17,6 @@ urlpatterns = [
         name="item-delete",
     ),
     path("usage/", views.UsageOverTimeView.as_view(), name="usage-over-time"),
+    path("all-logged/", views.AllLoggedCreate.as_view(), name="all-logged"),
     path("hay/", views.HayDetailsView.as_view(), name="hay-details"),
 ]

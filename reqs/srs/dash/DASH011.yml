@@ -1,0 +1,13 @@
+header: Usual gap and limit
+active: true
+type: requirement
+links:
+- UN008: gsM3veYCb2Z-dlNp9bsJB1yQfVPsd-W8o3OWZOKGZ-8
+text: 'A gap is the days from one withdrawal (DASH010) to the next. For a given withdrawal,
+  use the gaps that ended on its date or fewer than 365 days before it, sorted from
+  shortest to longest. The usual gap is the middle one (the lower of two middles).
+  The limit is the one at position 0.9 x the number of gaps, rounded up, plus 2 days.
+  With fewer than 10 gaps there is no limit, so nothing is alerted or listed. Example:
+  eight gaps of 12 days, one of 14 and one of 15 give a usual gap of 12 and a limit
+  of 16 (the 9th, 14, plus 2).'
+reviewed: 1fSiXVTIlZpKHPjNV946GtUPYRidYEhSREY2bW0UuVU

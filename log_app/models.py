@@ -61,3 +61,17 @@ class Log(models.Model):
 
     class Meta:
         ordering = ["date"]
+
+
+class AllLogged(models.Model):
+    """The user says all hay is logged through this date (the Nothing missing button)."""
+
+    date = models.DateField(default=timezone.localdate)
+
+    def __str__(self):
+        """String for representing the Model object."""
+        return "all logged through " + str(self.date)
+
+    class Meta:
+        ordering = ["date"]
+        verbose_name_plural = "all logged"

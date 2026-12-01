@@ -1,0 +1,29 @@
+<!-- Hay that may have been withdrawn but not logged. The alert's form sends no date, so the
+     server records today; a past gap's form sends the date the gap ended. -->
+{% if missing_alert %}
+<div id="missing-alert" class="notice">
+    <p>
+        No hay logged out for {{ missing_alert.days }} days, since {{ missing_alert.start }}.
+        Usually it's {{ missing_alert.usual }} days. Did you forget to log a withdrawal?
+    </p>
+    <p><a href="{% url "log-add" %}">Add the missing log</a></p>
+    <form method="post" action="{% url "all-logged" %}">
+        {% csrf_token %}
+        <button type="submit">Nothing missing</button>
+    </form>
+</div>
+{% endif %}
+{% for gap in missing_gaps %}
+<div class="missing-gap notice">
+    <p>
+        {{ gap.days }} days between withdrawals, from {{ gap.start }} to {{ gap.end }}.
+        Is one missing?
+    </p>
+    <p><a href="{% url "log-add" %}">Add the missing log</a> with the date the hay left</p>
+    <form method="post" action="{% url "all-logged" %}">
+        {% csrf_token %}
+        <input type="hidden" name="date" value="{{ gap.end|date:"Y-m-d" }}">
+        <button type="submit">Nothing missing</button>
+    </form>
+</div>
+{% endfor %}

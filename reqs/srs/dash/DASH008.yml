@@ -1,0 +1,13 @@
+header: Possible forgotten logs in past gaps
+active: true
+type: requirement
+links:
+- UN008: gsM3veYCb2Z-dlNp9bsJB1yQfVPsd-W8o3OWZOKGZ-8
+text: 'Below the alert (DASH007), the dashboard lists each gap ending on or after
+  May 1, 2026 that is longer than the limit (DASH011) for the withdrawal that starts
+  it, newest first, with both dates, the number of days and a link to the Add form.
+  Logging later hay does not remove it; a withdrawal log dated inside the gap does,
+  if the gaps left are within the limit. Example: the limit is 16 and withdrawals
+  are on January 1 and 21, 2027. The list shows 20 days, even after a withdrawal on
+  January 30, until one dated January 11 is added.'
+reviewed: c2I_-UemIT_miZulq9SoybbodVemHqQQ_tIj3kRE46k
