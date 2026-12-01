@@ -1,0 +1,11 @@
+header: Catch a forgotten log
+active: true
+type: requirement
+links:
+- PRJ001: 8IXceKgrC8bt6Mj988EACwVGSEvPTmZw6nqfiPcw-oc
+text: Sometimes I take hay out of the barn and forget to log it, so I have less hay
+  than I think I do. I need to be alerted when I might have forgotten to log removed
+  hay, based on how often I usually log it, and I need that possible missing log to
+  stay in front of me, even after I log later hay, until I add it or say that nothing
+  is missing.
+reviewed: gsM3veYCb2Z-dlNp9bsJB1yQfVPsd-W8o3OWZOKGZ-8

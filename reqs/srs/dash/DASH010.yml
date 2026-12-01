@@ -1,0 +1,12 @@
+header: What counts as a withdrawal
+active: true
+type: requirement
+links:
+- UN008: gsM3veYCb2Z-dlNp9bsJB1yQfVPsd-W8o3OWZOKGZ-8
+text: 'For the forgotten-log alerts, withdrawal logs of any hay type on the same local
+  date, or on the day after the first of them, are one withdrawal, dated the first
+  date. Deposits are ignored. So a forgotten hay type is not noticed when another
+  was logged for the same withdrawal. Example: first cutting logged on March 1 and
+  second cutting on March 2 are one withdrawal, on March 1; a log on March 3 starts
+  another.'
+reviewed: DLHwHxgPjbceCXCeGl3duxfvSXg9TvDIk_b9l_bSKSk

@@ -1,0 +1,13 @@
+header: Say nothing is missing
+active: true
+type: requirement
+links:
+- UN008: gsM3veYCb2Z-dlNp9bsJB1yQfVPsd-W8o3OWZOKGZ-8
+text: 'The alert and each listed gap have a Nothing missing button, which records
+  that all hay is logged through today (alert) or through the gap''s end (listed gap).
+  Days in that gap are then counted from the recorded date, so it clears; other gaps,
+  logs, totals and limits are unaffected. Opening a page or link never records it.
+  Example: limit 16, latest withdrawal 17 days ago, button pressed. There is no alert
+  16 days later; at 17 days it shows 34 days. If hay is withdrawn 5 days after pressing,
+  the 22-day gap is not listed.'
+reviewed: Z-LqisprtRGFlS8eVR-wcpt0w9p4ilTTjfVKZxQ9V7M

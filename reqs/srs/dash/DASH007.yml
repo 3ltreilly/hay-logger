@@ -1,0 +1,11 @@
+header: Alert for a possible forgotten log
+active: true
+type: requirement
+links:
+- UN008: gsM3veYCb2Z-dlNp9bsJB1yQfVPsd-W8o3OWZOKGZ-8
+text: 'The dashboard shows an alert, between the buttons and the hay table, when the
+  latest withdrawal (DASH010) is longer ago than the limit (DASH011). It shows the
+  days since that withdrawal, its date and the usual gap, with a link to the Add form.
+  Example: with a limit of 16 and a usual gap of 12, a latest withdrawal 17 days ago
+  shows 17 days and the usual 12; 16 days ago shows no alert.'
+reviewed: IZmz_n5F8u3UeePrqu36-LakHgYcdHPW0a06VjbLfNI
