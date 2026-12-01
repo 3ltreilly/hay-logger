@@ -107,7 +107,7 @@ CI's `jamb validate -e` and reviewing the requirement diffs are the backstop.
   `main` with a migration in it changes the only copy of the data. Back up
   `db/db.sqlite3` on the server before deploying one. 0009 (table rename), 0010
   (`Log.date` default) and 0011 (balance-correction logs, a data migration) are the first
-  to go out this way.
+  to go out this way. 0012 only adds the `AllLogged` table.
 - **Time zones:** `USE_TZ = True`. Use `django.utils.timezone.now()`, never
   `datetime.now()`. `log_app/tests.py` still builds naive dates (the RuntimeWarnings).
 - **Totals come from the logs:** `BaleCount.current_total()` is deposits minus withdrawals.
@@ -116,6 +116,12 @@ CI's `jamb validate -e` and reviewing the requirement diffs are the backstop.
   updated; it stays only until a later migration removes it (then also delete
   `BalanceCorrectionMigrationTests` in `tests.py`). The usage chart builds running totals
   from every log and only then trims to the requested date range.
+- **Forgotten-log alerts (UN008):** the rules are in `log_app/missing_logs.py`. There, a
+  "withdrawal" is a group of WITHDRAW logs (same or next local day, DASH010), not one log.
+  Gaps are worked out from the logs on every dashboard load; only Nothing missing presses
+  are stored (`AllLogged`, undone in Django admin). Its view is POST-only: opening the
+  address must not save anything. Tests set today's date by replacing `timezone.now`, so
+  get today from `django.utils.timezone`.
 - **Naming:** `BaleCount` is really a hay type (first/second cutting). It was renamed
   from the misspelled `BailCount` in migration 0009, so the old spelling remains only in
   migrations 0003–0008. Don't edit those files.

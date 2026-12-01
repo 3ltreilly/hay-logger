@@ -5,12 +5,14 @@ import json
 import pytz
 from django.db.models import Sum
 from django.http import HttpResponse
+from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.utils import timezone
 from django.views.generic import CreateView, DeleteView, ListView, TemplateView, UpdateView
 
 from .forms import LogForm
-from .models import BaleCount, Log
+from .missing_logs import missing_log_alerts
+from .models import AllLogged, BaleCount, Log
 
 
 # useful functions
@@ -68,7 +70,27 @@ class ListListView(ListView):
         # Call the base implementation first to get a context
         context = super().get_context_data(**kwargs)
         context["bale_count"] = hay_summary()
+        context.update(missing_log_alerts())
         return context
+
+
+class AllLoggedCreate(CreateView):
+    """Record that nothing is missing. POST only: opening the address must not save anything."""
+
+    model = AllLogged
+    fields = ["date"]
+    success_url = reverse_lazy("index")
+    http_method_names = ["post"]
+
+    def get_form(self, form_class=None):
+        # the alert's button sends no date, so the model's default (today) is used
+        form = super().get_form(form_class)
+        form.fields["date"].required = False
+        return form
+
+    def form_invalid(self, form):
+        # the form is only a button, so there is no page to show errors on
+        return redirect("index")
 
 
 class HayDetailsView(TemplateView):

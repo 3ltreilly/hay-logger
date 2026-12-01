@@ -14,6 +14,7 @@
         onclick="location.href='{% url "usage-over-time" %}'"
     />
 </p>
+{% include "log_app/_missing_logs.html" %}
 <h3>Hay Types</h3>
 {% include "log_app/_hay_table.html" %}
 <p><a href="{% url "hay-details" %}">Details</a></p>
