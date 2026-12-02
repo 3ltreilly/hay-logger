@@ -7,7 +7,7 @@ set -e
 ssh -t 3ltreilly@milhouse.local '
 set -e
 # Synology installs docker here; a non-interactive ssh session may not have it on PATH
-export PATH="/usr/local/bin:$PATH"
+# export PATH="/usr/local/bin:$PATH"
 
 pull_output=$(docker pull 3ltreilly/hay-logger)
 echo "$pull_output"
@@ -27,6 +27,6 @@ docker run -d --network host \
     --name hay-logger 3ltreilly/hay-logger
 
 # look for "Listening at: http://0.0.0.0:8000"
-sleep 5
+sleep 15
 docker logs --tail 20 hay-logger
 '
