@@ -78,7 +78,8 @@ section 12 of `requirements_chat.md` if it isn't installed.
   review hash), not folders.
 - **`jamb check` misses markers on `TestCase` methods** (reports HIST002 uncovered); trust
   `pytest --jamb`.
-- Generated output (`.jamb`, `matrix.html`, `srs.html`, `all.html`) isn't source.
+- Generated output (`.jamb`, `matrix.html`, `srs.html`, `all.html`) isn't source. The
+  `/req-feature` workflow regenerates three HTML reports in `reqs/reports/` (git-ignored).
 - Every SRS item has a test (`pytest --jamb` shows the coverage). Known gap: the "blank"
   cases in DASH002/003 are only smoke-tested.
 
